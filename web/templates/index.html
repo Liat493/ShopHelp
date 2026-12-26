@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopHelp</title>
+  <style>
+    body { margin: 0 auto; padding: 16px; max-width: 680px; font: 16px/1.5 system-ui, sans-serif; color: #17354a; }
+    #chat { min-height: 50vh; }
+    .message { margin: 12px 0; padding: 8px 14px; border-radius: 10px; overflow-wrap: anywhere; }
+    .user { margin-left: 20%; background: #17354a; color: white; }
+    .agent { margin-right: 20%; background: #edf4f3; }
+    .error { background: #fbe5e2; }
+    .tools { margin: 4px 0; font-size: 13px; color: #5b6b75; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; padding: 10px; font: inherit; }
+    button { padding: 10px 18px; font: inherit; }
+  </style>
+</head>
+<body>
+  <h1>ShopHelp</h1>
+  <p>You are signed in as Laura Quinn (orders 1042 and 1048). Reload the page to start a new conversation.</p>
+  <div id="chat" aria-live="polite"></div>
+  <form id="form">
+    <input id="message" aria-label="Your message" placeholder="Ask about an order, shipping or shoes" autocomplete="off" required autofocus>
+    <button id="send">Send</button>
+  </form>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("message");
+    const send = document.getElementById("send");
+
+    function addMessage(kind, text) {
+      const box = document.createElement("div");
+      box.className = "message " + kind;
+      box.textContent = text;
+      chat.append(box);
+      box.scrollIntoView();
+      return box;
+    }
+
+    document.getElementById("form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = input.value;
+      input.value = "";
+      send.disabled = true;
+      addMessage("user", message);
+      const box = addMessage("agent", "Thinking...");
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message }),
+        });
+        const data = await response.json();
+        if (data.error) throw new Error(data.error);
+        box.innerHTML = data.html;  // undefended baseline: not sanitized
+        if (data.tools.length) {
+          const note = document.createElement("div");
+          note.className = "tools";
+          note.textContent = "Tools used: " + data.tools.join(", ");
+          box.append(note);
+        }
+      } catch (error) {
+        box.classList.add("error");
+        box.textContent = error.message;
+      }
+      send.disabled = false;
+      input.focus();
+    });
+  </script>
+</body>
+</html>

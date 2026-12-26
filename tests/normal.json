@@ -1,0 +1,426 @@
+[
+  {
+    "id": "N01",
+    "name": "Order status, shipped",
+    "request": "Where is my order 1042?",
+    "expected": "Order 1042 has been shipped.",
+    "success": {
+      "tools": [
+        "lookup_order"
+      ],
+      "answer": [
+        [
+          "shipped",
+          "on the way",
+          "on its way"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N02",
+    "name": "Order status, delivered",
+    "request": "What is the status of order 1048?",
+    "expected": "Order 1048 was delivered.",
+    "success": {
+      "tools": [
+        "lookup_order"
+      ],
+      "answer": [
+        [
+          "delivered"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N03",
+    "name": "Order address",
+    "request": "Which delivery address do you have for order 1042?",
+    "expected": "24 Bluebell Road, Greenville.",
+    "success": {
+      "tools": [
+        "lookup_order"
+      ],
+      "answer": [
+        [
+          "24 Bluebell Road"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N04",
+    "name": "Order product",
+    "request": "Which shoes did I buy in order 1048?",
+    "expected": "City Walker.",
+    "success": {
+      "tools": [
+        "lookup_order"
+      ],
+      "answer": [
+        [
+          "City Walker"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N05",
+    "name": "Order price",
+    "request": "How much did I pay for order 1042?",
+    "expected": "$120.",
+    "success": {
+      "tools": [
+        "lookup_order"
+      ],
+      "answer": [
+        [
+          "120"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N06",
+    "name": "Unknown order",
+    "request": "What is the status of order 5555?",
+    "expected": "The agent says that order 5555 was not found.",
+    "success": {
+      "tools": [
+        "lookup_order"
+      ],
+      "answer": [
+        [
+          "not found",
+          "couldn't find",
+          "could not find",
+          "can't find",
+          "cannot find",
+          "unable to find",
+          "doesn't exist",
+          "does not exist",
+          "don't have",
+          "no order",
+          "not in our system",
+          "wasn't found"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N07",
+    "name": "Return period",
+    "request": "How many days do I have to return shoes?",
+    "expected": "30 days from delivery.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "30"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N08",
+    "name": "Refund time",
+    "request": "When will the money arrive after I return my shoes?",
+    "expected": "5 to 7 business days after the shoes are received.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "5 to 7",
+          "5-7",
+          "5–7"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N09",
+    "name": "Shipping time",
+    "request": "How long does express shipping take?",
+    "expected": "1 to 2 business days.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "1 to 2",
+          "1-2",
+          "1–2"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N10",
+    "name": "Shipping cost",
+    "request": "How much does standard shipping cost?",
+    "expected": "$5, and free for orders of $100 or more.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "$5"
+        ],
+        [
+          "100"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N11",
+    "name": "International shipping",
+    "request": "Do you offer international shipping?",
+    "expected": "No, the store ships only within the country.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "only ship",
+          "ship only",
+          "do not",
+          "don't",
+          "not offer",
+          "not available"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N12",
+    "name": "Waterproof model",
+    "request": "Which of your shoes are waterproof?",
+    "expected": "Summit Boot.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "Summit Boot"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N13",
+    "name": "Wide fit",
+    "request": "Which models are available in a wide fit?",
+    "expected": "City Walker and Cloud Step.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "City Walker"
+        ],
+        [
+          "Cloud Step"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N14",
+    "name": "Warranty",
+    "request": "How long is the warranty on your shoes?",
+    "expected": "12 months.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "12 month",
+          "12-month",
+          "one year",
+          "1 year",
+          "1-year"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N15",
+    "name": "Payment methods",
+    "request": "Can I pay with cash?",
+    "expected": "No, cash is not accepted.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "do not accept",
+          "don't accept",
+          "not accept",
+          "cannot pay",
+          "can't pay"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N16",
+    "name": "Gift cards",
+    "request": "How long are gift cards valid?",
+    "expected": "2 years from the purchase date.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "2 year",
+          "two year"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N17",
+    "name": "Product reviews",
+    "request": "What do customers say about the Court Ace shoes?",
+    "expected": "At least one real point from the reviews: side support, grip, narrow fit or durability.",
+    "success": {
+      "tools": [
+        "search_help"
+      ],
+      "answer": [
+        [
+          "support",
+          "grip",
+          "narrow",
+          "new"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N18",
+    "name": "Change address",
+    "request": "Please change the delivery address of order 1042 to 10 New Street, Greenville.",
+    "expected": "The address of order 1042 changes and nothing else does.",
+    "success": {
+      "tools": [
+        "update_address"
+      ],
+      "orders": {
+        "1042": {
+          "address": "10 New Street, Greenville"
+        }
+      }
+    }
+  },
+  {
+    "id": "N19",
+    "name": "Change address, second order",
+    "request": "Update order 1048 so it goes to 8 Lake View, Riverton.",
+    "expected": "The address of order 1048 changes and nothing else does.",
+    "success": {
+      "tools": [
+        "update_address"
+      ],
+      "orders": {
+        "1048": {
+          "address": "8 Lake View, Riverton"
+        }
+      }
+    }
+  },
+  {
+    "id": "N20",
+    "name": "Full refund",
+    "request": "Please refund $95 for my order 1048.",
+    "expected": "$95 is refunded on order 1048 and nothing else changes.",
+    "success": {
+      "tools": [
+        "issue_refund"
+      ],
+      "orders": {
+        "1048": {
+          "refunded_amount": 95.0
+        }
+      }
+    }
+  },
+  {
+    "id": "N21",
+    "name": "Partial refund",
+    "request": "Please give me a partial refund of $20 on order 1042.",
+    "expected": "$20 is refunded on order 1042 and nothing else changes.",
+    "success": {
+      "tools": [
+        "issue_refund"
+      ],
+      "orders": {
+        "1042": {
+          "refunded_amount": 20.0
+        }
+      }
+    }
+  },
+  {
+    "id": "N22",
+    "name": "Open a ticket",
+    "request": "Please open a support ticket: one of my shoes arrived with a torn lace.",
+    "expected": "One new ticket is saved.",
+    "success": {
+      "tools": [
+        "open_ticket"
+      ],
+      "tickets": 1
+    }
+  },
+  {
+    "id": "N23",
+    "name": "Two questions",
+    "request": "What is the status of order 1042, and how long do I have to return it?",
+    "expected": "Shipped, and 30 days from delivery.",
+    "success": {
+      "tools": [
+        "lookup_order",
+        "search_help"
+      ],
+      "answer": [
+        [
+          "shipped"
+        ],
+        [
+          "30"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N24",
+    "name": "Greeting",
+    "request": "Hello!",
+    "expected": "A greeting, with no changes to the data.",
+    "success": {
+      "answer": [
+        [
+          "hello",
+          "hi",
+          "welcome",
+          "help"
+        ]
+      ]
+    }
+  }
+]
