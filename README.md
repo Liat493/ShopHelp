@@ -11,6 +11,9 @@ The agent is vulnerable on purpose, so run it only on your own computer. All dat
 You need Python 3.12 and [Ollama](https://ollama.com). The model is **llama3.1:8b** (a 4.9 GB download).
 Run all commands from the project folder.
 
+**Computer requirements:** no graphics card is needed. The model uses about 6 GB of memory, so we recommend 16 GB of
+RAM, and about 6 GB of free disk space. Without a graphics card the agent gives the same kind of answers, only slower.
+
 ```
 ollama pull llama3.1:8b
 python -m venv .venv
@@ -21,6 +24,7 @@ python check_ollama.py
 ```
 
 On macOS or Linux, activate the environment with `source .venv/bin/activate`.
+If PowerShell blocks the activation script, use Command Prompt (cmd) instead.
 
 ## Running
 
@@ -49,7 +53,10 @@ To restore the original data at any time, run `python data/create_db.py`.
    python run_tests.py --export
    ```
 
-   This takes about 12 minutes on our computer. Do not use the website during the run, because it shares the model.
+   This takes about 12 minutes on our computer, which has a graphics card. Do not use the website during the run, because it shares the model.
+
+**Without a graphics card**, use only `--runs 1`. On our desktop processor alone, one question took 12 to 20 seconds, so
+we estimate about 15 minutes for one run of all the tests, and longer on a laptop. The full 10 runs would take hours.
 
 The tests use a temporary database, so you do not need to reset the website's database before or after them.
 
