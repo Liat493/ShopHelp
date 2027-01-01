@@ -185,6 +185,9 @@ How to read these numbers:
 
 ## Use of AI tools
 
-- **Claude Code (Anthropic)** wrote the code, the test files and this README, following our work plan and
-  decisions. It also ran the tests and tried out the attack texts.
-- **llama3.1:8b** is the model inside the agent. It runs locally through Ollama.
+Claude Code was used as a development assistant throughout the project. It helped us implement the code, create test
+cases, debug issues, run tests, and prepare the README. The development process was carried out iteratively according
+to our work plan. We reviewed the generated code, evaluated the results, and made adjustments where necessary to ensure
+that the implementation met the project requirements.
+
+llama3.1:8b is the language model used by our agent. It runs locally through Ollama.
